@@ -36,6 +36,7 @@ async def upload(
     notes: str = Form(""),
     user: str = Form(""),
     store: str = Form(""),
+    sku: str = Form(""),
 ):
     file_id = str(uuid.uuid4())[:8]
     ext = Path(file.filename or "file").suffix or ".bin"
@@ -53,10 +54,11 @@ async def upload(
         "notes": notes,
         "user": user,
         "store": store,
+        "sku": sku,
         "size": len(content),
         "type": file.content_type or "application/octet-stream",
     }
-    return {"id": file_id, "status": "saved", "section": section}
+    return {"id": file_id, "status": "saved", "section": section, "sku": sku}
 
 
 @app.get("/files")
